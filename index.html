@@ -1,0 +1,352 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Support Ticket System - Customer Support Helpdesk">
+    <title>TicketHub | Support Ticket System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-icon"><i class="fas fa-ticket-alt"></i></div>
+            <div>
+                <h2>TicketHub</h2>
+                <span>Support Center</span>
+            </div>
+        </div>
+
+        <div class="sidebar-label">MAIN MENU</div>
+        <nav class="nav-links">
+            <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                <i class="fas fa-th-large"></i><span>Dashboard</span>
+            </a>
+            <a href="#tickets" class="nav-link" data-section="tickets">
+                <i class="fas fa-ticket"></i><span>All Tickets</span>
+                <span class="nav-count" id="sidebar-ticket-count">0</span>
+            </a>
+            <a href="#create-ticket" class="nav-link" data-section="create-ticket">
+                <i class="fas fa-plus-circle"></i><span>Create Ticket</span>
+            </a>
+            <a href="#assignments" class="nav-link" data-section="assignments">
+                <i class="fas fa-user-check"></i><span>Assignments</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-label">WORKSPACE</div>
+        <nav class="nav-links">
+            <a href="#knowledge-base" class="nav-link" data-section="knowledge-base">
+                <i class="fas fa-book-open"></i><span>Knowledge Base</span>
+            </a>
+            <a href="#agents" class="nav-link" data-section="agents">
+                <i class="fas fa-headset"></i><span>Agents</span>
+            </a>
+            <a href="#reports" class="nav-link" data-section="reports">
+                <i class="fas fa-chart-pie"></i><span>Reports</span>
+            </a>
+            <a href="#users" class="nav-link" data-section="users">
+                <i class="fas fa-users"></i><span>User Management</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-help">
+                <i class="fas fa-circle-question"></i>
+                <h4>Need help?</h4>
+                <p>Visit our knowledge base for assistance.</p>
+                <a href="#knowledge-base">View articles <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="sidebar-user">
+                <div class="avatar">AD</div>
+                <div class="sidebar-user-info">
+                    <strong id="sidebar-user-name">Administrator</strong>
+                    <span id="sidebar-user-role">Admin</span>
+                </div>
+                <button id="logout-btn" class="icon-button" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Area -->
+    <main class="main-content">
+
+        <!-- Top Navigation -->
+        <header class="top-bar">
+            <div class="top-left">
+                <button class="icon-button menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="breadcrumb">Workspace <i class="fas fa-chevron-right"></i> <strong id="breadcrumb-current">Dashboard</strong></div>
+            </div>
+
+            <div class="top-actions">
+                <div class="top-search">
+                    <i class="fas fa-search"></i>
+                    <input type="search" id="global-search" placeholder="Search tickets, users...">
+                    <kbd>⌘ K</kbd>
+                </div>
+                <button class="icon-button notification-button" id="notification-btn" aria-label="Notifications">
+                    <i class="far fa-bell"></i><span class="notification-dot"></span>
+                </button>
+                <button class="profile-button" id="profile-button">
+                    <span class="avatar">AD</span>
+                    <span class="profile-name">Admin</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="page-content">
+
+            <!-- Dashboard -->
+            <section class="page-section active" id="dashboard">
+                <div class="page-heading">
+                    <div>
+                        <span class="eyebrow">OVERVIEW</span>
+                        <h1>Dashboard</h1>
+                        <p>Welcome back! Here's what's happening with your support team.</p>
+                    </div>
+                    <button class="primary-button" data-go="create-ticket">
+                        <i class="fas fa-plus"></i> Create Ticket
+                    </button>
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Tickets</span>
+                            <div class="stat-icon purple"><i class="fas fa-ticket"></i></div>
+                        </div>
+                        <h2 id="total-tickets">0</h2>
+                        <p class="stat-note">All support tickets</p>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Open Tickets</span>
+                            <div class="stat-icon blue"><i class="fas fa-folder-open"></i></div>
+                        </div>
+                        <h2 id="open-tickets">0</h2>
+                        <p class="stat-note">Awaiting resolution</p>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>In Progress</span>
+                            <div class="stat-icon orange"><i class="fas fa-spinner"></i></div>
+                        </div>
+                        <h2 id="progress-tickets">0</h2>
+                        <p class="stat-note">Currently being handled</p>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Resolved</span>
+                            <div class="stat-icon green"><i class="fas fa-check-circle"></i></div>
+                        </div>
+                        <h2 id="resolved-tickets">0</h2>
+                        <p class="stat-note">Successfully resolved</p>
+                    </article>
+                </div>
+
+                <div class="dashboard-grid">
+                    <article class="panel ticket-overview">
+                        <div class="panel-heading">
+                            <div><h3>Recent Tickets</h3><p>Latest customer support requests</p></div>
+                            <a href="#tickets" class="text-link" data-go="tickets">View all</a>
+                        </div>
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr><th>Ticket</th><th>Customer</th><th>Priority</th><th>Status</th><th>Assignee</th></tr>
+                                </thead>
+                                <tbody id="recent-tickets-body"></tbody>
+                            </table>
+                        </div>
+                        <div class="empty-state" id="recent-empty">
+                            <i class="fas fa-inbox"></i><p>No tickets available yet.</p>
+                        </div>
+                    </article>
+
+                    <article class="panel priority-panel">
+                        <div class="panel-heading">
+                            <div><h3>Priority Distribution</h3><p>Tickets by priority level</p></div>
+                        </div>
+                        <div id="priority-distribution" class="priority-distribution"></div>
+                    </article>
+                </div>
+
+                <div class="dashboard-grid lower-grid">
+                    <article class="panel">
+                        <div class="panel-heading"><div><h3>Agent Performance</h3><p>Current support workload</p></div><a href="#agents" class="text-link" data-go="agents">View agents</a></div>
+                        <div id="dashboard-agent-performance" class="agent-performance"></div>
+                    </article>
+                    <article class="panel">
+                        <div class="panel-heading"><div><h3>Ticket Status</h3><p>Current ticket progress</p></div></div>
+                        <div id="status-distribution" class="status-distribution"></div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Ticket List -->
+            <section class="page-section" id="tickets">
+                <div class="page-heading">
+                    <div><span class="eyebrow">SUPPORT CENTER</span><h1>All Tickets</h1><p>Search, track, and manage customer support requests.</p></div>
+                    <button class="primary-button" data-go="create-ticket"><i class="fas fa-plus"></i> New Ticket</button>
+                </div>
+
+                <div class="panel">
+                    <div class="filter-toolbar">
+                        <div class="search-field"><i class="fas fa-search"></i><input type="search" id="ticket-search" placeholder="Search by ticket ID or subject..."></div>
+                        <select id="filter-status"><option value="">All Statuses</option><option value="New">New</option><option value="In Progress">In Progress</option><option value="On Hold">On Hold</option><option value="Resolved">Resolved</option><option value="Closed">Closed</option></select>
+                        <select id="filter-priority"><option value="">All Priorities</option><option value="Critical">Critical</option><option value="High">High</option><option value="Medium">Medium</option><option value="Low">Low</option></select>
+                        <select id="filter-assignee"><option value="">All Assignees</option></select>
+                        <button class="outline-button" id="clear-filters"><i class="fas fa-rotate-left"></i> Reset</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead><tr><th>Ticket ID</th><th>Subject</th><th>Category</th><th>Created By</th><th>Priority</th><th>Assignee</th><th>Status</th><th>Action</th></tr></thead>
+                            <tbody id="tickets-table-body"></tbody>
+                        </table>
+                    </div>
+                    <div class="empty-state" id="tickets-empty"><i class="fas fa-ticket"></i><h3>No tickets found</h3><p>Create a ticket or change your filters.</p></div>
+                    <div class="table-footer"><span id="ticket-result-count">Showing 0 tickets</span></div>
+                </div>
+            </section>
+
+            <!-- Create Ticket -->
+            <section class="page-section" id="create-ticket">
+                <div class="page-heading"><div><span class="eyebrow">SUPPORT CENTER</span><h1>Create Ticket</h1><p>Submit a new customer support request.</p></div></div>
+                <div class="panel form-panel">
+                    <form id="ticket-form">
+                        <div class="form-section-title"><i class="fas fa-file-circle-plus"></i><div><h3>Ticket Information</h3><p>Enter the issue details below.</p></div></div>
+                        <div class="form-grid">
+                            <div class="form-group full-width"><label for="ticket-subject">Subject <span>*</span></label><input type="text" id="ticket-subject" required placeholder="Briefly describe the issue"></div>
+                            <div class="form-group full-width"><label for="ticket-description">Description <span>*</span></label><textarea id="ticket-description" rows="5" required placeholder="Explain the issue in detail..."></textarea></div>
+                            <div class="form-group"><label for="ticket-category">Category <span>*</span></label><select id="ticket-category" required><option value="">Select category</option><option>Account</option><option>Technical</option><option>Billing</option><option>Feature</option><option>General</option></select></div>
+                            <div class="form-group"><label for="ticket-priority">Priority <span>*</span></label><select id="ticket-priority" required><option value="Medium">Medium</option><option value="Low">Low</option><option value="High">High</option><option value="Critical">Critical</option></select></div>
+                            <div class="form-group"><label for="ticket-created-by">Created By <span>*</span></label><input type="text" id="ticket-created-by" required placeholder="Customer name"></div>
+                            <div class="form-group"><label for="ticket-assignee">Assign To</label><select id="ticket-assignee"><option value="Unassigned">Unassigned</option></select></div>
+                        </div>
+                        <div class="form-actions"><button type="reset" class="outline-button">Clear Form</button><button type="submit" class="primary-button"><i class="fas fa-paper-plane"></i> Submit Ticket</button></div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Ticket Details -->
+            <section class="page-section" id="ticket-detail">
+                <div class="page-heading"><div><span class="eyebrow">TICKET INFORMATION</span><h1>Ticket Details</h1><p>View and update ticket information.</p></div><button class="outline-button" data-go="tickets"><i class="fas fa-arrow-left"></i> Back to Tickets</button></div>
+                <div id="ticket-detail-content" class="ticket-detail-layout">
+                    <div class="panel"><div class="empty-state"><i class="fas fa-hand-pointer"></i><p>Select a ticket from the ticket list to view its details.</p></div></div>
+                </div>
+            </section>
+
+            <!-- Assignments -->
+            <section class="page-section" id="assignments">
+                <div class="page-heading"><div><span class="eyebrow">TEAM WORKSPACE</span><h1>Ticket Assignments</h1><p>Assign support requests to available agents.</p></div></div>
+                <div class="panel">
+                    <div class="panel-heading"><div><h3>Assignment Overview</h3><p>Manage ticket ownership and workload.</p></div></div>
+                    <div class="table-responsive">
+                        <table><thead><tr><th>Ticket ID</th><th>Subject</th><th>Priority</th><th>Current Assignee</th><th>Assign Agent</th><th>Action</th></tr></thead><tbody id="assignments-table-body"></tbody></table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Knowledge Base -->
+            <section class="page-section" id="knowledge-base">
+                <div class="page-heading"><div><span class="eyebrow">HELP RESOURCES</span><h1>Knowledge Base</h1><p>Find helpful articles and answers to common questions.</p></div><button class="primary-button" id="add-article-btn"><i class="fas fa-plus"></i> Add Article</button></div>
+                <div class="knowledge-search"><i class="fas fa-search"></i><input type="search" id="article-search" placeholder="Search help articles..."></div>
+                <div id="knowledge-articles" class="knowledge-grid"></div>
+                <div class="panel article-form-panel hidden" id="article-form-panel">
+                    <form id="article-form">
+                        <h3>Add Knowledge Article</h3>
+                        <div class="form-group"><label for="article-title">Article Title</label><input id="article-title" required></div>
+                        <div class="form-group"><label for="article-category">Category</label><input id="article-category" required></div>
+                        <div class="form-group"><label for="article-content">Article Content</label><textarea id="article-content" rows="5" required></textarea></div>
+                        <div class="form-actions"><button type="button" class="outline-button" id="cancel-article">Cancel</button><button type="submit" class="primary-button">Save Article</button></div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Agents -->
+            <section class="page-section" id="agents">
+                <div class="page-heading"><div><span class="eyebrow">TEAM MANAGEMENT</span><h1>Support Agents</h1><p>Manage your support team and monitor workloads.</p></div><button class="primary-button" id="add-agent-btn"><i class="fas fa-user-plus"></i> Add Agent</button></div>
+                <div class="stats-grid compact-stats">
+                    <article class="stat-card"><span>Total Agents</span><h2 id="total-agents">0</h2></article>
+                    <article class="stat-card"><span>Assigned Tickets</span><h2 id="assigned-tickets">0</h2></article>
+                    <article class="stat-card"><span>Unassigned Tickets</span><h2 id="unassigned-tickets">0</h2></article>
+                </div>
+                <div id="agents-grid" class="agents-grid"></div>
+                <div class="panel hidden" id="agent-form-panel">
+                    <form id="agent-form">
+                        <h3>Add Support Agent</h3>
+                        <div class="form-grid">
+                            <div class="form-group"><label for="agent-name">Full Name</label><input id="agent-name" required></div>
+                            <div class="form-group"><label for="agent-email">Email</label><input type="email" id="agent-email" required></div>
+                            <div class="form-group"><label for="agent-department">Department</label><input id="agent-department" required></div>
+                        </div>
+                        <div class="form-actions"><button type="button" class="outline-button" id="cancel-agent">Cancel</button><button type="submit" class="primary-button">Save Agent</button></div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Reports -->
+            <section class="page-section" id="reports">
+                <div class="page-heading"><div><span class="eyebrow">ANALYTICS</span><h1>Reports & Analytics</h1><p>Monitor ticket trends and support team performance.</p></div><button class="outline-button" id="export-report"><i class="fas fa-download"></i> Export Report</button></div>
+                <div class="stats-grid">
+                    <article class="stat-card"><span>Total Tickets</span><h2 id="report-total">0</h2></article>
+                    <article class="stat-card"><span>Resolved Tickets</span><h2 id="report-resolved">0</h2></article>
+                    <article class="stat-card"><span>Pending Tickets</span><h2 id="report-pending">0</h2></article>
+                    <article class="stat-card"><span>Resolution Rate</span><h2 id="resolution-rate">0%</h2></article>
+                </div>
+                <div class="dashboard-grid">
+                    <article class="panel"><div class="panel-heading"><div><h3>Priority Report</h3><p>Ticket distribution by priority</p></div></div><div id="report-priority-chart"></div></article>
+                    <article class="panel"><div class="panel-heading"><div><h3>Status Report</h3><p>Ticket distribution by status</p></div></div><div id="report-status-chart"></div></article>
+                </div>
+                <article class="panel report-table-panel"><div class="panel-heading"><div><h3>Agent Workload Report</h3><p>Tickets assigned to each support agent</p></div></div><div id="agent-report"></div></article>
+            </section>
+
+            <!-- User Management -->
+            <section class="page-section" id="users">
+                <div class="page-heading"><div><span class="eyebrow">ADMINISTRATION</span><h1>User Management</h1><p>Manage system users and their access roles.</p></div><button class="primary-button" id="add-user-btn"><i class="fas fa-user-plus"></i> Add User</button></div>
+                <div class="panel">
+                    <div class="filter-toolbar"><div class="search-field"><i class="fas fa-search"></i><input id="user-search" type="search" placeholder="Search users..."></div><select id="user-role-filter"><option value="">All Roles</option><option value="Admin">Admin</option><option value="Agent">Agent</option><option value="Customer">Customer</option></select></div>
+                    <div class="table-responsive"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Department</th><th>Action</th></tr></thead><tbody id="users-table-body"></tbody></table></div>
+                    <div class="empty-state" id="users-empty"><i class="fas fa-users"></i><p>No users found.</p></div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+</div>
+
+<!-- Login Modal -->
+<div class="modal-overlay" id="login-modal">
+    <div class="modal-card">
+        <button class="modal-close" id="close-login" aria-label="Close">&times;</button>
+        <div class="login-brand"><div class="brand-icon"><i class="fas fa-ticket-alt"></i></div><h2>TicketHub</h2><p>Sign in to your support workspace</p></div>
+        <form id="login-form">
+            <div class="form-group"><label for="login-email">Email Address</label><input type="email" id="login-email" required placeholder="Enter your email"></div>
+            <div class="form-group"><label for="login-password">Password</label><input type="password" id="login-password" required placeholder="Enter your password"></div>
+            <div class="form-group"><label for="login-role">Login As</label><select id="login-role"><option value="Admin">Administrator</option><option value="Agent">Support Agent</option><option value="Customer">Customer</option></select></div>
+            <button class="primary-button full-button" type="submit">Sign In <i class="fas fa-arrow-right"></i></button>
+        </form>
+        <p class="login-note">Demo helpdesk application</p>
+    </div>
+</div>
+
+<!-- Toast Notifications -->
+<div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
